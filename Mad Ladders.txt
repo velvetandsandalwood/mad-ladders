@@ -1,0 +1,85 @@
+Mad Ladders
+
+
+# Classes:
+
+Game:
+- List of Ladders
+- List of Players
+- current Player
+
+Rung:
+- Active player reward
+- Non-active player reward
+
+Ladder:
+- Name
+- Color
+- (Ordered) List of Rungs
+- Allowed number of climbers
+- Special rules
+
+Climber:
+- Position (Ladder and Rung)
+
+Player:
+- Function for selecting moves based on game state
+- Deck
+- Hand
+- Coin count
+- Card draw limit
+- Card play limit
+- Score
+
+Deck:
+- List of cards
+
+Card:
+- List of symbols (colors)
+
+Supply:
+- List of decks (each with one type of card)
+
+
+# Gameplay synopsis
+
+A starting player is chosen randomly.  The list of Players is randomized and its order is used to determined player turn order.
+
+Players take turns.
+
+On a Player's turn: 
+- Player randomizes their deck and draws to their hand a number of cards equal to their card draw limit (or all cards in deck if that is less than the limit).
+- Player chooses whether to make a Regular Play or a Scoring Play.
+Regular Play:
+- Player chooses a number of cards from their hand less than or equal to their card play limit, and plays them.
+- When playing a card:
+-- For each color symbol on a card, take one action with a Climber on a ladder with that color.  (See Ladder actions below.)  Completely resolve each action before moving to the next symbol.  Card symbols may be resolved in any order.
+
+Ladder Actions:
+When resolving a color symbol, the Player may choose between taking an Ascend action or a Descend action on any Ladder of matching color.
+-- Ascend: The Player may move one of their Climbers from its current rung position to the next higher rung position.  The Ascend action can only be taken if there is a next higher rung above the Climber on the Ladder.  Also, the player must obey any restrictions specific to the ladder.
+-- Descend: The Player may move one of their Climbers from its current rung position to the bottom of the ladder.  When doing so, the Player collects the Reward associated with the rung being vacated.  If the Player performing the Descend action is the Active Player, then the Active Player effect associated with the rung being vacated is also invoked.
+If an Active Player effect applies to multiple players, then the players apply them in turn order, following from the Player after the Active Player.
+If the Active Player is caused to Descend as a result of an Active Player Effect, then that Descent will also trigger an Active Player effect.
+If a Player has an available action, it must be taken.  If not legal action exists, the Player's turn ends.
+
+Scoring Play:
+- Player reveals cards and indicates which combination of symbols is being used for scoring.  The Scoring Table indicates the value of the play.  That value is added to the Player's current score.
+
+Spending Coins:
+- Players accrue Coins through rewards and other effects.  At any time during a Player's turn, Coins may be spent to gain one-time benefits:
+-- 3 COINS: Draw extra card (above Player's current card limit)
+-- 5 COINS: Play extra card (above Player's current play limit)
+-- 10 COINS: Force DESCEND of any climber
+-- 15 COINS: Return card to supply
+-- 20 COINS: +1 Blue Card
+
+Game End:
+When a Player reaches a score of 20 or more, the game end triggers.  All other Players get one final turn, after which scores are compared and the Player with the greatest score wins.  In the case of a tie, Coins totals are compared.
+
+
+
+
+
+
+
